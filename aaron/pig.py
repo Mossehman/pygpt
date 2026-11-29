@@ -12,11 +12,14 @@ class Pig(Component):
 
     def __init__(self, enabled=True):
         self.velocity_threshold = 180
+        self.self_velocity = 800
         self.collider = None
+        self.rb = None
         super().__init__(enabled)
 
     def start(self, params=None):
         self.collider = self.game_object.get_component(Collider)
+        self.rb = self.game_object.get_component(Rigidbody)
 
     def on_collision(self, params):
 
@@ -30,6 +33,11 @@ class Pig(Component):
             colliderToCheck = params[0]
 
         if colliderToCheck is None:
+            return
+
+
+        if (self.rb.velocity.sqr_magnitude() > self.self_velocity ** 2):
+            self.game_object.destroy()
             return
         
         rb = colliderToCheck.game_object.get_component(Rigidbody)

@@ -12,6 +12,7 @@ from rainier.bomb import Bomb
 from core.time import Time
 from utility.mousemanager import MouseManager
 from rainier.RBird import Bird
+from core.audioplayer import AudioPlayer
 
 class Purple(Bird):
     def __init__(self, x, y):
@@ -39,6 +40,7 @@ class Purple(Bird):
             self.__elapsed_time = 0
             self.coincount += 1
             self.coinlist.append(coin.get_component(Rigidbody))
+            AudioPlayer.play_sound("audio/coin.wav")
     
     def greed(self):
         if self.drag_coins is True:

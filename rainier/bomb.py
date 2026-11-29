@@ -14,13 +14,12 @@ class Bomb(Component):
        pass
     
     def on_collision(self, params=None):
-        print("yes")
         boomeffect = GameObject("Fire")
-        boomeffect.add_component(SpriteRenderer("boom.png"))
+        boomeffect.add_component(SpriteRenderer("explosion.png"))
         boomeffect.transform.position = self.game_object.transform.position
         boomeffect.transform.scale.x = 100
         boomeffect.transform.scale.y = 100
-        boomeffect.add_component(BombKB(10000000))
+        boomeffect.add_component(BombKB(500000))
         boomeffect.add_component(CircleCollider(self.explosion_size)).trigger = True
 
         self.game_object.destroy()

@@ -1,6 +1,7 @@
 from utility.vec2 import Vec2
 from core.component import Component
 from core.time import Time
+from core.gamerenderer import GameRenderer
 
 class HoverEffect(Component):
     def __init__(self, size_mult, time, enabled=True):

@@ -4,7 +4,7 @@ import math
 from core.contact import CollisionContact
 
 class PhysicsManager:
-    PHYSICS_TICK = 0.02 * Time.time_scale # Interval between physics ticks
+    PHYSICS_TICK = 0.05 * Time.time_scale # Interval between physics ticks
     MAX_PHYSICS_TICK = 5 # Interval between physics ticks
     GRAVITY = Vec2(0, 250)
     MAX_ITERATIONS = 8
@@ -82,8 +82,6 @@ class PhysicsManager:
 
         PhysicsManager.raycast_shape.draw_p1 = p1
         PhysicsManager.raycast_shape.draw_p2 = p2
-
-        nearest_distance = math.inf
 
         for col in PhysicsManager.__colliders:
             if (col.trigger == True):

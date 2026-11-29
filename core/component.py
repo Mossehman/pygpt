@@ -32,7 +32,14 @@ class Component:
 
 
     def set_enabled(self, enabled):
+        if (self.__enabled == enabled):
+            return
         self.__enabled = enabled
+
+        if (self.__enabled):
+            self.game_object.hook_events(self)
+        else:
+            self.game_object.unhook_events(self)
 
     def get_enabled(self):
         return self.__enabled
@@ -48,13 +55,11 @@ class Component:
     def on_collision(self, params=None):
         return
 
-    def on_collision_stay(self, params=None):
-        return
-
-    def on_collision_exit(self, params=None):
-        return
-
     def on_trigger(self, params=None):
+        return
+
+
+    def on_destroy(self):
         return
 
     

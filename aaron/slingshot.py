@@ -11,6 +11,7 @@ from utility.mousemanager import MouseManager
 from core.physicsmanager import PhysicsManager
 from aaron.previewpoint import PreviewPoint
 from core.eventhandler import AppEvent
+from core.audioplayer import AudioPlayer
 
 
 
@@ -39,6 +40,8 @@ class SlingshotComponent(Component):
         self.cam_duration = 0.4
         self.target_range = 0.6
         self.current_range = 1.0
+
+        self.offset = Vec2(0, -50)
 
         for i in range(self.num_points):
             point = GameObject("Point")
@@ -69,8 +72,7 @@ class SlingshotComponent(Component):
 
         self.attached_bird = self.birds[self.current_bird_index]
         self.attached_body = self.birds[self.current_bird_index].game_object.get_component(Rigidbody)
-        self.attached_bird.game_object.transform.position = self.game_object.transform.position + Vec2()
-        print(self.game_object.transform.position)
+        self.attached_bird.game_object.transform.position = self.game_object.transform.position + self.offset
         self.can_shoot = True
 
     def update(self, params=None):
@@ -101,9 +103,10 @@ class SlingshotComponent(Component):
 
         if (MouseManager.mouse_down() and MouseManager.mouse_buttons[0]):
             self.init_mouse_pos = MouseManager.mouse_pos()
+            AudioPlayer.play_sound("audio/slingshot.wav")
 
         if (MouseManager.mouse_held() and MouseManager.mouse_buttons[0]):
-            startingPoint = self.game_object.transform.position
+            startingPoint = self.game_object.transform.position + self.offset
             starting_vel = self.attached_body.get_vel_from_impulse(self.shoot_dir * self.charge * self.force_mult)
             for p in self.points_list:
                 for i in range(self.point_iterations):
@@ -118,7 +121,7 @@ class SlingshotComponent(Component):
                 self.charge = magnitude / self.max_mouse_magnitude
                 self.shoot_dir = (self.init_mouse_pos - MouseManager.mouse_pos()).normalize()
                 self.attached_body.kinematic = True
-                self.attached_body.game_object.transform.position = self.game_object.transform.position - self.shoot_dir * (self.distance * self.charge)
+                self.attached_body.game_object.transform.position = (self.game_object.transform.position + self.offset) - self.shoot_dir * (self.distance * self.charge)
                 self.current_range = self.target_range
                 self.aim_event.invoke(True)
 
@@ -139,6 +142,7 @@ class SlingshotComponent(Component):
             self.current_drawn_index = 0
             self.can_shoot = False
             self.charged = False
+            AudioPlayer.play_sound("audio/birdlaunch.wav")
             self.bird_shoot_event.invoke(self.attached_bird)
             self.attached_bird.death_event.add_listener_oneshot(self.on_bird_die)
             for p in self.points_list:
@@ -154,7 +158,7 @@ class SlingshotComponent(Component):
 
         self.attached_bird = self.birds[self.current_bird_index]
         self.attached_body = self.birds[self.current_bird_index].game_object.get_component(Rigidbody)
-        self.attached_bird.game_object.transform.position = self.game_object.transform.position + Vec2()
+        self.attached_bird.game_object.transform.position = self.game_object.transform.position + self.offset
         self.can_shoot = True
 
 

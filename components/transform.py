@@ -7,6 +7,7 @@ class Transform(Component):
 
     def __init__(self, enabled=True):
         super().__init__(enabled)
+        self.local_position = Vec2(0, 0)
         self.position = Vec2(0, 0)
         self.render_position = None
         self.local_scale = Vec2(1, 1)
@@ -42,4 +43,12 @@ class Transform(Component):
         y = -old_x * sine + y * cosine
 
         return Vec2(x + self.position.x, y + self.position.y)
+
+
+    def late_update(self, params=None):
+        for t in self.hierarchy:
+            t.scale.x = self.scale.x * t.local_scale.x
+            t.scale.y = self.scale.y * t.local_scale.y
+            t.position = self.transform_point(t.local_position)
+            t.rotation = self.rotation
     

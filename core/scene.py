@@ -5,11 +5,16 @@ from utility.raycast_collider import RaycastCollider
 from core.gameobject import GameObject
 from components.camera import Camera
 
+import time
+
 class Scene:
 
     def __init__(self, name):
         self.__name = name
         self.camera = None
+
+        self.load_event = AppEvent()
+        self.unload_event = AppEvent()
 
         self.initialise_event = AppEvent()
         self.start_event = AppEvent() # Runs when the component is initialised
@@ -68,4 +73,5 @@ class Scene:
         return
 
 
-    
+    def create_self(self):
+        return self

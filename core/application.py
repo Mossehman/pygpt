@@ -17,7 +17,7 @@ from final.startscene import StartScene
 class Application:
 
     def start(self):
-        my_scene = GameScene2("Test scene")
+        my_scene = StartScene("Test scene")
         SceneManager.load_scene(my_scene)
         pass
     
@@ -25,11 +25,11 @@ class Application:
         GameRenderer.init_screen()
         while gamerunning.is_game_running:
             Time.run() # Update the stopwatch accordingly
+            # print(1/Time.get_deltatime_unscaled())
             PhysicsManager.update_ticks()
             GameRenderer.update_layout()
             InputManager.initialise()
             MouseManager.initalise()
-
             for event in pygame.event.get():
                 if event.type == pygame.QUIT:
                     gamerunning.is_game_running = False

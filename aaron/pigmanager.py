@@ -12,12 +12,17 @@ class PigManager(Component):
         if self.checked_pigs == True:
             return
 
+        has_enemy = False
         for enemy in self.enemies:
             try:
                 bool(enemy)
+                has_enemy = True
             except ReferenceError:
-                self.on_pigs_dead.invoke()
-                self.checked_pigs = True
-                break
+                continue
+
+        if (has_enemy == False):
+            self.on_pigs_dead.invoke()
+            self.checked_pigs = True
+        
         
         # print(self.enemies)

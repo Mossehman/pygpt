@@ -21,6 +21,8 @@ class Bird(Component):
         self.used_ability = False
         self.alive = True
         self.death_event = AppEvent()
+        self.death_time = 3
+        self.elapsed_time = 0
     
     def awake(self, params=None):
         self.rb = self.game_object.get_component(Rigidbody) # Cache the rigidbody
@@ -33,8 +35,12 @@ class Bird(Component):
         self.my_pos = transform.position
 
     def update(self, params=None):
-
-        if self.launched and self.used_ability == False:
+        if self.alive is False:
+            self.elapsed_time += Time.get_deltatime()
+            if (self.elapsed_time >= self.death_time):
+                self.death_event.invoke()
+                self.game_object.destroy()
+        elif self.launched and self.used_ability == False:
             self.passive()
             if MouseManager.mouse_down():
                 self.ability()
@@ -54,20 +60,15 @@ class Bird(Component):
 
     def on_collision(self, params=None):
         if self.launched == True:
-            self.death_event.invoke()
-            self.game_object.destroy()
+            self.alive = False
+
 
     
 class Red(Bird):
     def __init__(self, x, y):
         super().__init__(x, y)
+        self.speed_boost = 150000
 
-    def start(self, params=None):
-        pass
-        # red = GameObject("Red")
-        # red.add_component(SpriteRenderer("red rabbi.png"))
-        # red.add_component(CircleCollider(0.5)).show_collider = True
-        # red.transform.position = self.game_object.transform.position
-        # red.transform.scale.x = 100
-        # red.transform.scale.y = 100
-        # red.add_component(Rigidbody()).restitution = 0.8
+    def ability(self):
+        dir = self.rb.velocity.normalize()
+        self.rb.add_impulse(dir * self.speed_boost)

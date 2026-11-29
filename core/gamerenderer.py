@@ -6,7 +6,7 @@ class GameRenderer:
     gizmo_queue = []
 
     width = 1200
-    height = 800
+    height = 600
     base_window_size = (0, 0)
     fullscreen = False
     can_resize = False
@@ -19,6 +19,8 @@ class GameRenderer:
     background = None
     background_size = (0, 0)
     update_bg = False
+
+    uvs = Vec2(0, 0)
 
     @staticmethod
     def init_screen():
@@ -102,12 +104,23 @@ class GameRenderer:
         return event
 
     @staticmethod
-    def render():
+    def blit_wrapped(target, image, offset, dest=(0, 0)):
+        w, h = image.get_size()
+        ox = int(offset[0]) % w
+        oy = int(offset[1]) % h
+        x0, y0 = dest
+        for x in (x0 - ox, x0 - ox + w):
+            for y in (y0 - oy, y0 - oy + h):
+                target.blit(image, (x, y))
+
+
+    @staticmethod
+    def render_bg():
         window_width, window_height = GameRenderer.window.get_size()
         # Rebuild the stretched backdrop only when the window size has changed.
         if GameRenderer.background_src is not None and (GameRenderer.background_size != (window_width, window_height) or GameRenderer.update_bg):
             GameRenderer.update_bg = False
-            GameRenderer.background = pygame.transform.smoothscale(GameRenderer.background_src, (window_width, window_height))
+            GameRenderer.background = pygame.transform.smoothscale(GameRenderer.background_src, (GameRenderer.width, GameRenderer.height))
             # Multiply by grey to darken it, so the bars look like a dim frame around the game.
             # GameRenderer.background.fill((255, 255, 255), special_flags=pygame.BLEND_MULT)
             GameRenderer.background_size = (window_width, window_height)
@@ -119,10 +132,13 @@ class GameRenderer:
         GameRenderer.window.fill((0, 0, 0))
         # Fill the whole window first (this is what shows in the bars next to the canvas).
         if GameRenderer.background is not None:
-            GameRenderer.canvas.blit(GameRenderer.background, (0, 0))
+            w, h = GameRenderer.background.get_size()
+            GameRenderer.blit_wrapped(GameRenderer.canvas, GameRenderer.background, (GameRenderer.uvs.x * w, GameRenderer.uvs.y * h))
         else:
             GameRenderer.window.fill((0, 0, 0))
 
+    @staticmethod
+    def render():
         GameRenderer.render_queue = sorted(GameRenderer.render_queue, key=lambda w: w[2]) # sort by priority of rendering
         for draw_call in GameRenderer.render_queue:
             sprite = draw_call[0]

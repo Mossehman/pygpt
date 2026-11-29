@@ -14,22 +14,7 @@ class TilingManager(Component):
 
     def start(self, params=None):
         self.camera = self.game_object.get_scene().camera
-        self.ground = GameObject("Ground")
-        self.ground.add_component(SpriteRenderer(self.ground_tex)).layer = -2000
-        self.ground.get_component(SpriteRenderer).apply_camera_scaling = False
 
-        camera = self.camera
-        step = self.step
-        width = GameRenderer.width * GameRenderer.canvas_scale * self.camera.render_scale
-        height = GameRenderer.height * GameRenderer.canvas_scale * self.camera.render_scale
-        render_center = camera.game_object.transform.position + Vec2(GameRenderer.width / 2 * GameRenderer.canvas_scale, GameRenderer.height / 2 * GameRenderer.canvas_scale)
-        num_steps = int(-(-step // width))
-        starting_pos = (render_center.x - (step * num_steps / 2)) - render_center.x
-
-        self.ground.transform.position.x = 0
-        self.ground.transform.position.y = 0
-        self.ground.transform.scale.x = 10000
-        self.ground.transform.scale.y = 10000
 
 
         
@@ -47,11 +32,6 @@ class TilingManager(Component):
         render_center = camera.game_object.transform.position + Vec2(GameRenderer.width / 2 * GameRenderer.canvas_scale, GameRenderer.height / 2 * GameRenderer.canvas_scale)
         num_steps = int(-(-step // width))
         starting_pos = (render_center.x - (step * num_steps / 2)) - render_center.x
-
-        self.ground.transform.position.x = render_center.x
-        self.ground.transform.position.y = (render_center.y + height * 0.5) - (render_center.y - self.game_object.transform.scale.y) * 0.5
-        self.ground.transform.scale.x = GameRenderer.width * GameRenderer.canvas_scale * 2
-        self.ground.transform.scale.y = GameRenderer.height * GameRenderer.canvas_scale* 0.5
 
         
 

@@ -12,9 +12,25 @@ class SpriteRenderer(Component):
         self.flip_x = False
         self.flip_y = False
         self.color = [255,255,255] # TODO: Add image tint
+        self.opacity = 1.0
         self.layer = 0 # Image priority
         self.rect = None
         self.apply_camera_scaling = True
+        self.transparency = True
+
+    def __apply_effects(self, image):
+        if self.flip_x or self.flip_y:
+            image = pygame.transform.flip(image, self.flip_x, self.flip_y)
+
+        alpha = max(0, min(255, int(self.opacity * 255)))
+        if tuple(self.color) != (255, 255, 255) or alpha != 255:
+            image = image.copy()  # never tint the cached original
+            r, g, b = self.color
+            image.fill((r, g, b, alpha), special_flags=pygame.BLEND_RGBA_MULT)
+        return image
+
+    def set_image_path(self, path):
+        self.__image_path = path
 
     def before_render(self, params=None):
         camera = self.game_object.get_scene().camera
@@ -25,7 +41,8 @@ class SpriteRenderer(Component):
             width *= camera.render_scale
             height *= camera.render_scale
 
-        image = AssetLoader.load_image(self.__image_path, (width, height))
+        image = AssetLoader.load_image(self.__image_path, (width, height), self.transparency)
+        image = self.__apply_effects(image)
         rotated_img = pygame.transform.rotate(image, self.game_object.transform.get_render_rotation())
 
         pos = Vec2(-camera.game_object.transform.position.x, -camera.game_object.transform.position.y)

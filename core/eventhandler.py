@@ -26,7 +26,10 @@ class AppEvent:
 
 
     def remove_listener(self, f):
-        self.event_listeners.remove(f)
+        try:
+            self.event_listeners.remove(f)
+        except ValueError:
+            print(f"function {f} not found")
 
     def clear_listeners(self):
         self.event_listeners_onetime.clear() # clear the one time listeners

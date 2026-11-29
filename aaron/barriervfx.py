@@ -13,8 +13,9 @@ class BarrierVFX(Component):
         self.delay = delay
         self.can_play = False
         self.to_destroy = False
-        self.effect_duration = 4
+        self.effect_duration = 2
         self.starting_scale = scale + Vec2()
+        self.sprite = None
         
     def awake(self, params=None):
         self.game_object.transform.scale = Vec2()
@@ -30,6 +31,8 @@ class BarrierVFX(Component):
             self.elapsed_time += Time.get_deltatime()
             t = self.elapsed_time / self.effect_duration
             self.game_object.transform.scale = Vec2.lerp(self.game_object.transform.scale, self.starting_scale, t)
+            self.sprite.opacity = Vec2.lerp(0.5, -1, t)
             if (t >= 0.5):
                 self.game_object.transform.scale = Vec2()
                 self.elapsed_time = 0.0
+                self.sprite.opacity = 0.5

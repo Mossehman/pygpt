@@ -1,5 +1,6 @@
 import utility.scenecontext as scenecontext
 from utility.mousemanager import MouseManager
+from core.gamerenderer import GameRenderer
 
 
 class SceneManager:
@@ -17,10 +18,13 @@ class SceneManager:
 
     @staticmethod
     def load_scene(scene, additive=False):
+        print(scene)
         if scene.get_name() in SceneManager.__active_scenes:
             SceneManager.__to_unload.append(scene.get_name())
         if (additive == False):
             for k, v in SceneManager.__active_scenes.items():
+                if k == scene.get_name():
+                    continue
                 SceneManager.__to_unload.append(k)
         
         SceneManager.__to_load.append(scene)
@@ -46,6 +50,9 @@ class SceneManager:
 
         # Unload all scenes that need to be unloaded first
         for unload in SceneManager.__to_unload:
+            print(f"{unload}, {SceneManager.__active_scenes}")
+            SceneManager.__active_scenes[unload].unload_event.invoke()
+            SceneManager.__active_scenes[unload].unload_event.clear_listeners()
             SceneManager.__active_scenes[unload].on_unload()
             del SceneManager.__active_scenes[unload]
 
@@ -56,10 +63,12 @@ class SceneManager:
             MouseManager.flush_events()
             load.scene_default_load()
             load.on_load()
+            load.load_event.invoke()
 
         SceneManager.__to_load = []
         SceneManager.__to_unload = []
-        
+
+        GameRenderer.render_bg()
         for k, scene in SceneManager.__active_scenes.items():
             scenecontext.current_scene = scene # Keep track of which scene is the current one being updated
             scene.run_scene() # Update each scene in the list of scenes

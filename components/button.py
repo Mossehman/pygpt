@@ -3,7 +3,6 @@ from utility.mousemanager import MouseManager
 from components.spriterenderer import SpriteRenderer
 from core.eventhandler import AppEvent
 from utility.vec2 import Vec2
-import pygame
 
 class Button(Component):
     def __init__(self, enabled=True):
@@ -15,6 +14,7 @@ class Button(Component):
         self.is_hovering = False
         self.can_click = True
         self.use_release = False
+        self.use_hold = False
 
         self.sprite = None
 
@@ -24,7 +24,7 @@ class Button(Component):
     def update(self, params=None):
         mousePos = MouseManager.mouse_pos()
         rect = self.sprite.rect
-        if (rect is None):
+        if (rect is None or self.can_click == False):
             return
 
         hoveringState = rect.collidepoint(mousePos.x, mousePos.y)
@@ -36,6 +36,6 @@ class Button(Component):
             self.is_hovering = False
             self.on_hover_exit.invoke()
 
-        if (self.is_hovering == True and self.can_click):
-            if ((self.use_release == True and MouseManager.mouse_up()) or (self.use_release == False and MouseManager.mouse_down())):
+        if (self.is_hovering == True and MouseManager.mouse_buttons[0] == True):
+            if ((self.use_release == True and MouseManager.mouse_up()) or (self.use_release == False and MouseManager.mouse_down()) or (self.use_hold and MouseManager.mouse_held)):
                 self.on_click.invoke()

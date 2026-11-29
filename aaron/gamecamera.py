@@ -46,7 +46,7 @@ class GameCamera(Component):
             t = min(1.0, self.__elapsed_time / self.aim_time)
             lerp = lambda a,b,v : (a * (1 - v)) + (b * v)
             self.game_object.get_scene().camera.render_scale = lerp(self.game_object.get_scene().camera.render_scale, self.camera_scale, t)
-            self.game_object.transform.position.y = lerp(self.game_object.transform.position.y, self.starting_pos.y - 320, t)
+            self.game_object.transform.position.y = lerp(self.game_object.transform.position.y, self.starting_pos.y - 240, t)
 
         else:
             self.__elapsed_time += Time.get_deltatime()
