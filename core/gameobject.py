@@ -86,11 +86,12 @@ class GameObject:
         self.trigger_event.remove_listener(c.on_trigger)
 
     def destroy(self):
-        for component in self.components:
-            component.on_destroy()
         self.__current_scene.app_cleanup_event.add_listener_oneshot(self.destroy_immediate)
 
     def destroy_immediate(self, params=None):
+        for component in self.components:
+            component.on_destroy()
+        
         for component in self.components:
             self.unhook_events(component)
             del component

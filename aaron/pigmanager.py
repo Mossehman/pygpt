@@ -23,6 +23,8 @@ class PigManager(Component):
         if (has_enemy == False):
             self.on_pigs_dead.invoke()
             self.checked_pigs = True
+
+            
         
         
         # print(self.enemies)

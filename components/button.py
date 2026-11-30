@@ -39,3 +39,8 @@ class Button(Component):
         if (self.is_hovering == True and MouseManager.mouse_buttons[0] == True):
             if ((self.use_release == True and MouseManager.mouse_up()) or (self.use_release == False and MouseManager.mouse_down()) or (self.use_hold and MouseManager.mouse_held)):
                 self.on_click.invoke()
+
+    def on_destroy(self):
+        self.on_hover_enter.clear_listeners()
+        self.on_hover_exit.clear_listeners()
+        self.on_click.clear_listeners()

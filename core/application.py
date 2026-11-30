@@ -17,7 +17,7 @@ from final.startscene import StartScene
 class Application:
 
     def start(self):
-        my_scene = StartScene("Test scene")
+        my_scene = StartScene("Start scene")
         SceneManager.load_scene(my_scene)
         pass
     

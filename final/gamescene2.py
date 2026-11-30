@@ -27,6 +27,7 @@ from aaron.tileablebg import TilingManager
 from aaron.gamecamera import GameCamera
 from aaron.winlosemanager import WinLoseManager
 from aaron.lerpcomponent import Lerp
+from aaron.pausemanager import PauseManager
 
 from final.gamescene3 import GameScene3
 
@@ -247,6 +248,8 @@ class GameScene2(Scene):
         win_lose_manager = win_lose.add_component(WinLoseManager(
                                                     GameScene3("Level 2"),
                                                     GameScene2(self.get_name())))
+
+        pause_manager = GameObject("Pause Manager").add_component(PauseManager(GameScene2(self.get_name())))
         
         disable_slingshot = lambda _ : slingshot.set_enabled(False)
         def lose_game(_):
