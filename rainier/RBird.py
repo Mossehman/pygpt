@@ -3,12 +3,7 @@ from utility.vec2 import Vec2
 from components.rigidbody import Rigidbody
 from core.component import Component
 from components.spriterenderer import SpriteRenderer
-from core.gameobject import GameObject
-from components.polygoncollider import PolygonCollider
-from components.circlecollider import CircleCollider
-from components.collider import Collider
-from rainier.coin import Coin
-from rainier.bomb import Bomb
+from core.audioplayer import AudioPlayer
 from core.time import Time
 from utility.mousemanager import MouseManager
 from core.eventhandler import AppEvent
@@ -20,6 +15,7 @@ class Bird(Component):
         self.launched = False # bird not launched yet
         self.used_ability = False
         self.alive = True
+        self.launch_audio = None
         self.death_event = AppEvent()
         self.death_time = 3
         self.elapsed_time = 0
@@ -61,6 +57,13 @@ class Bird(Component):
     def on_collision(self, params=None):
         if self.launched == True:
             self.alive = False
+
+    def on_launch(self):
+        if self.launch_audio == None:
+            AudioPlayer.play_sound("audio/birdlaunch.wav")
+        else:
+            AudioPlayer.play_sound(self.launch_audio)
+        return
 
 
     

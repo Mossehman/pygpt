@@ -3,7 +3,7 @@ from core.eventhandler import AppEvent
 from utility.assetloader import AssetLoader
 
 class AudioPlayer:
-    sfx_volume = 1.0
+    sfx_volume = 0.4
     music_volume = 0.2
 
     @staticmethod

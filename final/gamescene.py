@@ -133,8 +133,12 @@ class GameScene(Scene):
         red3_rb.kinematic = True
 
         red1 = redBird.add_component(Red(0, 0))
+        red1.launch_audio = "audio/red_launch.wav"
         red2 = redBird2.add_component(Red(0, 0))
+        red2.launch_audio = "audio/red_launch.wav"
         red3 = redBird3.add_component(Red(0, 0))
+        red3.launch_audio = "audio/red_launch.wav"
+
 
         self.camera.game_object.transform.position.y = GameRenderer.height * 0.5
         cam = self.camera.game_object.add_component(GameCamera())

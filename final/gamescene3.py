@@ -117,8 +117,8 @@ class GameScene3(Scene):
         purpleBird3.add_component(SpriteRenderer("purple.png"))
 
         # redBird.transform.position = Vec2(-400, 550)
-        purpleBird3.transform.position = Vec2(-400, 550)
-        whiteBird.transform.position = Vec2(-450, 500)
+        whiteBird.transform.position = Vec2(-400, 550)
+        purpleBird3.transform.position = Vec2(-450, 500)
         purpleBird.transform.position = Vec2(-500, 500)
         purpleBird2.transform.position = Vec2(-550, 500)
 
@@ -154,9 +154,13 @@ class GameScene3(Scene):
 
         # red1 = redBird.add_component(Red(0, 0))
         white1 = whiteBird.add_component(Whitebird(0, 0))
+        white1.launch_audio = "audio/white_launch.wav"
         purple = purpleBird.add_component(Purple(0, 0))
+        purple.launch_audio = "audio/purple_launch.wav"
         purple2 = purpleBird2.add_component(Purple(0, 0))
+        purple2.launch_audio = "audio/purple_launch.wav"
         purple3 = purpleBird3.add_component(Purple(0, 0))
+        purple3.launch_audio = "audio/purple_launch.wav"
 
         self.camera.game_object.transform.position.y = GameRenderer.height * 0.5
         cam = self.camera.game_object.add_component(GameCamera())
@@ -168,66 +172,64 @@ class GameScene3(Scene):
         floor_go.transform.scale.x = 20000
         floor_go.transform.scale.y = 100
 
-
-
-        test_block_go = GameObject("Test Block")
-        test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
-        test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(480, 550)
-        test_block_go.transform.scale = Vec2(160, 100)
-
-        pig = GameObject("Pig 1")
-        pig.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "pig"
-        pig.add_component(Rigidbody(200)).friction = 100000
-        pig.add_component(SpriteRenderer("wizard_pig.png"))
-        pig.transform.position = Vec2(480, 200)
-        pig.transform.scale = Vec2(50, 50)
-        p1 = pig.add_component(PowerPig(500))
+        # pig = GameObject("Pig 1")
+        # pig.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "pig"
+        # pig.add_component(Rigidbody(200)).friction = 100000
+        # pig.add_component(SpriteRenderer("wizard_pig.png"))
+        # pig.transform.position = Vec2(480, 200)
+        # pig.transform.scale = Vec2(50, 50)
+        # p1 = pig.add_component(PowerPig(500))
 
         test_block_go = GameObject("Test Block")
         test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
         test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(380, 500)
-        test_block_go.transform.scale = Vec2(80, 200)
+        test_block_go.transform.position = Vec2(380, 550)
+        test_block_go.transform.scale = Vec2(80, 100)
 
         test_block_go = GameObject("Test Block")
         test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
         test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(610, 500)
-        test_block_go.transform.scale = Vec2(80, 200)
+        test_block_go.transform.position = Vec2(610, 550)
+        test_block_go.transform.scale = Vec2(80, 100)
 
         
         test_block_go = GameObject("Test Block")
         test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
         test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(480, 300)
+        test_block_go.transform.position = Vec2(480, 450)
         test_block_go.transform.scale = Vec2(350, 100)
 
         test_block_go = GameObject("Test Block")
         test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
         test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(380, 200)
+        test_block_go.transform.position = Vec2(380, 300)
         test_block_go.transform.scale = Vec2(80, 200)
 
         test_block_go = GameObject("Test Block")
         test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
-        test_block_go.add_component(Rigidbody(20000000)).friction = 200000
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
         test_block_go.add_component(SpriteRenderer("stone.png"))
-        test_block_go.transform.position = Vec2(610, 200)
+        test_block_go.transform.position = Vec2(610, 300)
         test_block_go.transform.scale = Vec2(80, 200)
 
         pig = GameObject("Pig 2")
         pig.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "pig"
         pig.add_component(Rigidbody(200)).friction = 100000
         pig.add_component(SpriteRenderer("pig.png"))
-        pig.transform.position = Vec2(480, 500)
+        pig.transform.position = Vec2(480, 300)
         pig.transform.scale = Vec2(50, 50)
         p2 = pig.add_component(Pig())
+
+        test_block_go = GameObject("Test Block")
+        test_block_go.add_component(PolygonCollider(PolygonCollider.BOX())).collider_layer = "stone"
+        test_block_go.add_component(Rigidbody(20000000)).kinematic=True
+        test_block_go.add_component(SpriteRenderer("stone.png"))
+        test_block_go.transform.position = Vec2(480, 150)
+        test_block_go.transform.scale = Vec2(350, 100)
 
         
         
@@ -245,7 +247,7 @@ class GameScene3(Scene):
         slingshot_go.transform.position.y = 500
         slingshot_go.transform.scale.x = 200
         slingshot_go.transform.scale.y = 200
-        slingshot = slingshot_go.add_component(SlingshotComponent([purple3, white1, purple, purple2], 200000))
+        slingshot = slingshot_go.add_component(SlingshotComponent([white1, purple3, purple, purple2], 200000))
         slingshot_go.get_component(SlingshotComponent).distance = 20
         slingshot.bird_shoot_event.add_listener(cam.set_attached_bird)
         slingshot.bird_die_event.add_listener(cam.bird_die)
@@ -253,7 +255,7 @@ class GameScene3(Scene):
 
 
         pig_manager_go = GameObject("Pig Manager")
-        pig_manager = pig_manager_go.add_component(PigManager([p1, p2]))
+        pig_manager = pig_manager_go.add_component(PigManager([p2]))
 
         # For Win UI
         win_lose = GameObject("Win Lose Manager")
@@ -277,9 +279,6 @@ class GameScene3(Scene):
         slingshot.no_birds_event.add_listener(lose_game)
 
 
-        PhysicsManager.add_ignore_collision("barrier", "stone")
-        PhysicsManager.add_ignore_collision("barrier", "pig")
-        PhysicsManager.add_ignore_collision("barrier", "bomb")
         # PhysicsManager.add_ignore_collision("barrier", "coin")
         PhysicsManager.add_ignore_collision("stone", "coin")
         PhysicsManager.add_ignore_collision("default", "coin")

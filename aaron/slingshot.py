@@ -135,6 +135,7 @@ class SlingshotComponent(Component):
             self.aim_event.invoke(False)
             self.current_range = 1.0
             self.attached_bird.launched = True
+            self.attached_bird.on_launch()
             self.attached_body.kinematic = False
             self.attached_body.add_impulse(self.shoot_dir * self.charge * self.force_mult)
             self.charge = 0.0
@@ -142,7 +143,6 @@ class SlingshotComponent(Component):
             self.current_drawn_index = 0
             self.can_shoot = False
             self.charged = False
-            AudioPlayer.play_sound("audio/birdlaunch.wav")
             self.bird_shoot_event.invoke(self.attached_bird)
             self.attached_bird.death_event.add_listener_oneshot(self.on_bird_die)
             for p in self.points_list:

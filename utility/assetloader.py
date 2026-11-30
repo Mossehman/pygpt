@@ -6,7 +6,7 @@ class AssetLoader:
     image_cache = {}
     audio_cache = {}
 
-    assets_folder = "assets" # This is so we can change the assets at runtime ;)
+    assets_folder = "normalassets" # This is so we can change the assets at runtime ;)
     def __init__(self):
         return
 

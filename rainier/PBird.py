@@ -26,7 +26,7 @@ class Purple(Bird):
     def drop_coin(self, params=None):
 
         self.__elapsed_time += Time.get_deltatime()
-        if self.__elapsed_time > 0.2 and self.coincount < 6 and self.__can_spawn == True:
+        if self.__elapsed_time > 0.1 and self.coincount < 12 and self.__can_spawn == True:
             # print("dropped")
             # print(len(self.coinlist)+ 1)
             coin = GameObject("Coin")
@@ -35,7 +35,7 @@ class Purple(Bird):
             coin.transform.position = self.game_object.transform.position + Vec2(-20, -100)
             coin.transform.scale.x = 20
             coin.transform.scale.y = 20
-            coin.add_component(Rigidbody(20)).restitution = 0.7
+            coin.add_component(Rigidbody(10)).restitution = 0.7
             coin.get_component(Rigidbody).gravity_scale = 4
             self.__elapsed_time = 0
             self.coincount += 1
@@ -45,7 +45,7 @@ class Purple(Bird):
     def greed(self):
         if self.drag_coins is True:
             for coin in self.coinlist:
-                coin.add_impulse((self.game_object.transform.position - coin.game_object.transform.position).normalize() * 2000)
+                coin.add_impulse((self.game_object.transform.position - coin.game_object.transform.position).normalize() * 4000)
     
     def pocket(self):
         pass
@@ -79,5 +79,6 @@ class Purple(Bird):
         self.drop_coin()
 
     def ability(self):
+        AudioPlayer.play_sound("audio/coin_summon.wav")
         self.drag_coins = True
         
