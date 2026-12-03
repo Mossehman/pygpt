@@ -1,4 +1,3 @@
-import sys
 import pygame
 import core.utility.gamerunning as gamerunning
 from core.scenemanager import SceneManager
@@ -7,15 +6,12 @@ from core.gamerenderer import GameRenderer
 from core.physicsmanager import PhysicsManager
 from core.utility.inputmanager import InputManager
 from core.utility.mousemanager import MouseManager
-from core.test.test_scene import TestScene
 
 
 class Application:
 
     def start(self):
-        my_scene = TestScene("Start scene")
-        SceneManager.load_scene(my_scene)
-        pass
+        raise NotImplementedError("Should create a derived Application class and define the starting scene")
     
     def run(self):
         GameRenderer.init_screen()
