@@ -1,9 +1,9 @@
 from core.gamerenderer import GameRenderer
 from core.eventhandler import AppEvent
 from core.physicsmanager import PhysicsManager
-from utility.raycast_collider import RaycastCollider
+from core.utility.raycast_collider import RaycastCollider
 from core.gameobject import GameObject
-from components.camera import Camera
+from core.components.camera import Camera
 
 import time
 

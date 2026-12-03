@@ -1,5 +1,5 @@
-import utility.scenecontext as scenecontext
-from utility.mousemanager import MouseManager
+import core.utility.scenecontext as scenecontext
+from core.utility.mousemanager import MouseManager
 from core.gamerenderer import GameRenderer
 
 

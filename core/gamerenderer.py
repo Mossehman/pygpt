@@ -1,5 +1,5 @@
 import pygame
-from utility.vec2 import Vec2 
+from core.utility.vec2 import Vec2 
 
 class GameRenderer:
     render_queue = []

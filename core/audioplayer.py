@@ -1,6 +1,6 @@
 import pygame
 from core.eventhandler import AppEvent
-from utility.assetloader import AssetLoader
+from core.utility.assetloader import AssetLoader
 
 class AudioPlayer:
     sfx_volume = 0.4

@@ -1,5 +1,5 @@
 from core.time import Time
-from utility.vec2 import Vec2
+from core.utility.vec2 import Vec2
 import math
 from core.contact import CollisionContact
 

@@ -1,5 +1,5 @@
 import math
-from utility.vec2 import Vec2
+from core.utility.vec2 import Vec2
 
 class CollisionContact:
     def __init__(self, rigidbodyA, rigidbodyB, point, normal, depth):

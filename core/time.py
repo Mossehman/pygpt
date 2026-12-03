@@ -1,5 +1,5 @@
 import pygame
-from utility.singleton import Singleton
+from core.utility.singleton import Singleton
 
 class Time:
 

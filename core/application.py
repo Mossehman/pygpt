@@ -1,23 +1,19 @@
 import sys
 import pygame
-import utility.gamerunning as gamerunning
-from final.gamescene import GameScene
-from final.gamescene2 import GameScene2
-from final.gamescene3 import GameScene3
+import core.utility.gamerunning as gamerunning
 from core.scenemanager import SceneManager
 from core.time import Time
 from core.gamerenderer import GameRenderer
 from core.physicsmanager import PhysicsManager
-from utility.inputmanager import InputManager
-from utility.mousemanager import MouseManager
-from test.test_scene import TestScene
-from final.startscene import StartScene
+from core.utility.inputmanager import InputManager
+from core.utility.mousemanager import MouseManager
+from core.test.test_scene import TestScene
 
 
 class Application:
 
     def start(self):
-        my_scene = StartScene("Start scene")
+        my_scene = TestScene("Start scene")
         SceneManager.load_scene(my_scene)
         pass
     

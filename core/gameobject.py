@@ -1,7 +1,7 @@
 from core.eventhandler import AppEvent
 from core.component import Component
-from components.transform import Transform
-import utility.scenecontext as scenecontext
+from core.components.transform import Transform
+import core.utility.scenecontext as scenecontext
 import weakref
 
 class GameObject:
