@@ -1,5 +1,5 @@
 import pygame
-from core.utility.vec2 import Vec2 
+from core.vec2 import Vec2 
 
 class GameRenderer:
     render_queue = []
@@ -130,6 +130,7 @@ class GameRenderer:
         # Place it at the centring offset.
         GameRenderer.window.blit(scaled, GameRenderer.canvas_offset)
         GameRenderer.window.fill((0, 0, 0))
+        GameRenderer.canvas.fill((0, 0, 0))
         # Fill the whole window first (this is what shows in the bars next to the canvas).
         if GameRenderer.background is not None:
             w, h = GameRenderer.background.get_size()

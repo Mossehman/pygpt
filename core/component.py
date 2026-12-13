@@ -3,8 +3,6 @@ class Component:
     def __init__(self, enabled=True):
         self.__enabled = enabled
         self.game_object = None
-        self.__ran_awake = False
-        self.__ran_start = False
 
     def resolve(self):
         return self

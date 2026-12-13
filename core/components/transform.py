@@ -1,7 +1,7 @@
 import math
 
 from core.component import Component
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 
 class Transform(Component):
 
@@ -12,6 +12,7 @@ class Transform(Component):
         self.render_position = None
         self.local_scale = Vec2(1, 1)
         self.scale = Vec2(1, 1)
+        self.render_scale = Vec2(1, 1)
         self.rotation = 0 # Rotation angle between 0-360
         self.render_rotation = None # Rotation angle between 0-360
         self.hierarchy = [] # List of child transforms

@@ -1,6 +1,6 @@
 from core.component import Component
 from core.components.collider import Collider
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 from core.physicsmanager import PhysicsManager
 import math
 

@@ -1,5 +1,5 @@
 from core.component import Component
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 from core.gamerenderer import GameRenderer
 from core.utility.assetloader import AssetLoader
 import pygame
@@ -18,6 +18,8 @@ class SpriteRenderer(Component):
         self.apply_camera_scaling = True
         self.transparency = True
 
+        self.aspect_ratio = Vec2() # Maintain sprite aspect ratio
+
     def __apply_effects(self, image):
         if self.flip_x or self.flip_y:
             image = pygame.transform.flip(image, self.flip_x, self.flip_y)
@@ -34,7 +36,7 @@ class SpriteRenderer(Component):
 
     def before_render(self, params=None):
         camera = self.game_object.get_scene().camera
-        width = self.game_object.transform.scale.x  * GameRenderer.canvas_scale
+        width = self.game_object.transform.scale.x * GameRenderer.canvas_scale
         height = self.game_object.transform.scale.y * GameRenderer.canvas_scale
 
         if (self.apply_camera_scaling == True):

@@ -1,6 +1,6 @@
 from core.components.collider import Collider
 from core.components.transform import Transform
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 import pygame
 from core.gamerenderer import GameRenderer
 
