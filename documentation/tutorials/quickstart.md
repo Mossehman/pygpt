@@ -383,6 +383,7 @@ class CharacterMovement(Component):
 Issue                                                           | Potential Fix
 ---                                                             | ---
 The GameObject doesn't even move!                               | Go back a step and check if it runs the print statements. If it doesn't, check if `CharacterMovement` is even added to your GameObject *(did you skip a step? ![biboo](../assets/biboo.jpg))*
+Wtf is `self.game_object.transform.position`??                  | Let's break this function down. <br>Each component stores a reference to the GameObject it's attached to *(`self.game_object`)*. <br>Each GameObject comes default with a `Transform` component to represent it's position, rotation and scale in the world *(`game_object.transform`)*. <br>Each `Transform` component stores a position value represented by 2 floats, `x` and `y`. So we can modify these values to move our sprite *(`transform.position`)*.
 <br>
 
 
