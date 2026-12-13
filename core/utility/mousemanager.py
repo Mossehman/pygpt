@@ -1,6 +1,6 @@
 import pygame
 from core.gamerenderer import GameRenderer
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 
 
 class MouseManager:

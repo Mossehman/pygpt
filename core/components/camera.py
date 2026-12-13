@@ -1,5 +1,5 @@
 from core.component import Component
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 from core.time import Time
 
 class Camera(Component):

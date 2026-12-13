@@ -2,7 +2,7 @@ from core.component import Component
 from core.utility.mousemanager import MouseManager
 from core.components.spriterenderer import SpriteRenderer
 from core.eventhandler import AppEvent
-from core.utility.vec2 import Vec2
+from core.vec2 import Vec2
 
 class Button(Component):
     def __init__(self, enabled=True):

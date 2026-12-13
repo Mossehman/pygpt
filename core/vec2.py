@@ -3,9 +3,6 @@ import pygame
 
 
 class Vec2:
-    # UP = Vec2(0, 1)
-    # RIGHT = Vec2(1, 0)
-
     def __init__(self, x=0.0, y=0.0):
         self.x = x 
         self.y = y
@@ -41,7 +38,8 @@ class Vec2:
         return self.x ** 2 + self.y ** 2
     
     def normalize(self):
-        return self.divide(self.magnitude())
+        magnitude = self.magnitude()
+        return self / magnitude if math.fabs(magnitude) > 0 else Vec2(0, 0) 
     
     def to_degree(self):
         return (math.atan2(self.y, self.x) * (180 / math.pi) + 360) % 360
@@ -57,16 +55,6 @@ class Vec2:
 
     def to_tuple(self):
         return (self.x, self.y)
-
-    def divide(self, other):
-        x = 0
-        if (math.fabs(self.x) > 0):
-            x = self.x / other
-            
-        y = 0
-        if (math.fabs(self.y) > 0):
-            y = self.y / other
-        return Vec2(x, y)
 
     def reflect(self, normal):
         return self - normal * 2 * (self.dot(normal) / (normal.dot(normal)))
